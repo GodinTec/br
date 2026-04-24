@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GodinTech - O Futuro do Seu Negócio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(20, 20, 25, 0.6);
+            --neon-cyan: #00F3FF;
+            --neon-purple: #BC13FE;
+            --neon-green: #00FF88;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --danger: #ff3b5c;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animated Background */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-particles::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(188, 19, 254, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 243, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(188, 19, 254, 0.03) 0%, transparent 60%);
+            animation: bgPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-5%, -5%) scale(1.1); }
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span {
+            color: var(--neon-cyan);
+        }
+
+        .btn-contact {
+            padding: 10px 24px;
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-contact:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--neon-cyan);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(36px, 7vw, 72px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 0 30px rgba(0, 243, 255, 0.3));
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border: none;
+            color: var(--bg-dark);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 50px rgba(0, 243, 255, 0.5), 0 10px 30px rgba(188, 19, 254, 0.4);
+        }
+
+        /* Comparison Section */
+        .comparison {
+            position: relative;
+            padding: 100px 0;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .card-old {
+            border-color: rgba(255, 59, 92, 0.2);
+        }
+
+        .card-new {
+            border-color: rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 60px rgba(0, 243, 255, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .card-old .card-icon {
+            background: rgba(255, 59, 92, 0.1);
+            color: var(--danger);
+        }
+
+        .card-new .card-icon {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .card-old .card-title {
+            color: var(--text-secondary);
+        }
+
+        .card-new .card-title {
+            color: var(--neon-cyan);
+        }
+
+        .card-features {
+            list-style: none;
+        }
+
+        .card-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 15px;
+        }
+
+        .card-features li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .card-old .check-icon {
+            background: rgba(255, 59, 92, 0.1);
+            color: var(--danger);
+        }
+
+        .card-new .check-icon {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        /* AI Section */
+        .ai-section {
+            position: relative;
+            padding: 100px 0;
+            z-index: 1;
+        }
+
+        .ai-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .ai-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .ai-text {
+            order: 1;
+        }
+
+        .ai-visual {
+            order: 2;
+        }
+
+        @media (max-width: 900px) {
+            .ai-text { order: 2; }
+            .ai-visual { order: 1; }
+        }
+
+        .ai-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(188, 19, 254, 0.1), rgba(0, 243, 255, 0.1));
+            border: 1px solid rgba(188, 19, 254, 0.3);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--neon-purple);
+            margin-bottom: 20px;
+        }
+
+        .ai-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .ai-title span {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ai-description {
+            color: var(--text-secondary);
+            font-size: 17px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .ai-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .ai-stats {
+                justify-content: center;
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ai-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .neural-network {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .neural-node {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        .neural-node:nth-child(1) { top: 10%; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+        .neural-node:nth-child(2) { top: 30%; left: 20%; animation-delay: 0.2s; }
+        .neural-node:nth-child(3) { top: 30%; left: 80%; animation-delay: 0.4s; }
+        .neural-node:nth-child(4) { top: 50%; left: 10%; animation-delay: 0.6s; }
+        .neural-node:nth-child(5) { top: 50%; left: 90%; animation-delay: 0.8s; }
+        .neural-node:nth-child(6) { top: 70%; left: 30%; animation-delay: 1s; }
+        .neural-node:nth-child(7) { top: 70%; left: 70%; animation-delay: 1.2s; }
+        .neural-node:nth-child(8) { top: 90%; left: 50%; transform: translateX(-50%); animation-delay: 1.4s; background: var(--neon-purple); box-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple); }
+
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+        }
+
+        .neural-line {
+            position: absolute;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            opacity: 0.3;
+            animation: linePulse 3s ease-in-out infinite;
+        }
+
+        .neural-line:nth-child(9) { width: 80px; height: 1px; top: 20%; left: 30%; transform: rotate(25deg); }
+        .neural-line:nth-child(10) { width: 80px; height: 1px; top: 20%; left: 50%; transform: rotate(-25deg); }
+        .neural-line:nth-child(11) { width: 100px; height: 1px; top: 40%; left: 20%; transform: rotate(10deg); }
+        .neural-line:nth-child(12) { width: 100px; height: 1px; top: 40%; left: 50%; transform: rotate(-10deg); }
+
+        @keyframes linePulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            position: relative;
+            padding: 100px 0;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(188, 19, 254, 0.08), rgba(0, 243, 255, 0.08));
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 30px;
+            padding: 60px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.1) 0%, transparent 60%);
+            animation: ctaGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes ctaGlow {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10%, 10%); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 35px;
+            font-size: 17px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 45px;
+            background: #25D366;
+            border: none;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-whatsapp svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .hero { padding: 100px 0 60px; }
+            .hero-badge { font-size: 12px; padding: 6px 16px; }
+            .btn-cta { padding: 16px 30px; font-size: 14px; }
+            .card { padding: 30px 20px; }
+            .ai-stats { gap: 25px; }
+            .stat-number { font-size: 28px; }
+            .cta-box { padding: 40px 20px; }
+            .btn-whatsapp { padding: 16px 30px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+<div class="container header-inner">
+            <div class="logo">
+                <span style="font-family:'Orbitron';font-size:18px;font-weight:700;">GodinTech</span>
+            </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">■ Inovação que vende</div>
+                <h1>O Seu Negócio Merece <span class="highlight">Ser do Futuro</span></h1>
+                <img src="logo.jpg" alt="GodinTech" style="width:100%;max-width:600px;margin:30px 0;border-radius:20px;box-shadow: 0 0 60px rgba(0, 243, 255, 0.5);">
+                <p class="hero-subtitle">
+                    O site que você acabou de ver é apenas o começo. A GodinTech constrói a infraestrutura de lucro do seu negócio com tecnologia de ponta, design de alta conversão e inteligência artificial trabalhando 24h para você.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contato" class="btn-cta">
+                        <span>Quero esse nível no meu negócio</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title fade-in">Escolha o Padrão</h2>
+            <div class="comparison-grid">
+                <div class="card card-old fade-in">
+                    <div class="card-header">
+                        <div class="card-icon">✕</div>
+                        <div class="card-title">O Padrão de Mercado</div>
+                    </div>
+                    <ul class="card-features">
+                        <li>
+                            <span class="check-icon">✕</span>
+                            <span> Sites lentos que afastam clientes</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✕</span>
+                            <span> Designs genéricos edatados</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✕</span>
+                            <span>Zero inteligência ou automação</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✕</span>
+                            <span>Sem foco em conversão</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✕</span>
+                            <span>Sem análise de dados</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card card-new fade-in">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-title">A Experiência GodinTech</div>
+                    </div>
+                    <ul class="card-features">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Velocidade extrema de carregamento</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Design de alta conversão</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Automação completa com IA</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Copywriting persuasivo estratégico</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Dashboard analítico em tempo real</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Section -->
+    <section class="ai-section">
+        <div class="container">
+            <div class="ai-content">
+                <div class="ai-text fade-in">
+                    <div class="ai-badge">■ Inteliência Artificial</div>
+                    <h2 class="ai-title">A IA que Trabalha <span>Enquanto Você Dorme</span></h2>
+                    <p class="ai-description">
+                        Enquanto concorrentes dormem, nossa inteligência artificial trabaja 24 horas por dia, 7 dias por semana.Ela captura leads, qualify clientes, automatiza respostas e otimiza suas conversões continuamente. É como ter um vendedor digital trabalhando sem parar para o seu negócio.
+                    </p>
+                    <div class="ai-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Atendimento</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">+200%</div>
+                            <div class="stat-label">Conversão</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">-80%</div>
+                            <div class="stat-label">Custo por Leads</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-visual fade-in">
+                    <div class="neural-network">
+                        <div class="neural-node"></div>
+                        <div class="neural-node"></div>
+                        <div class="neural-node"></div>
+                        <div class="neural-node"></div>
+                        <div class="neural-node"></div>
+                        <div class="neural-node"></div>
+                        <div class="neural-node"></div>
+                        <div class="neural-node"></div>
+                        <div class="neural-line"></div>
+                        <div class="neural-line"></div>
+                        <div class="neural-line"></div>
+                        <div class="neural-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contato">
+        <div class="container">
+            <div class="cta-box fade-in">
+                <div class="cta-content">
+                    <h2 class="cta-title">Pronto para Dominar o Futuro?</h2>
+                    <p class="cta-subtitle">Entre em contato agora e descubra como transformer seu negócio com a tecnologia mais avançada do mercado.</p>
+                    <a href="https://wa.me/551141471000?text=Ol%C3%A1,%20vi%20o%20site%20da%20GodinTech%20e%20quero%20o%20futuro%20para%20meu%20neg%C3%B3cio." 
+                       target="_blank" 
+                       class="btn-whatsapp">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.149-.149.297-.347.446-.521.151-.174.173-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.661-1.591-.904-2.246-.238-.65-.476-.56-.654-.56-.149 0-.372-.015-.523-.015-.151 0-.372.075-.495.297-.124.223-.471 1.045-.514 1.123-.049.074.025.371.173.521.149.149.298.372.447.525.149.149.173.298.298.496.124.198.05.372-.025.521-.075.149-.661 1.59-.904 2.205-.238.65-.476.56-.654.56-.149 0-.372-.015-.524-.015-.15 0-.372.075-.495.297-.124.223-.471 1.045-.514 1.123-.049.074.025.371.173.521.149.149.298.372.447.525.149.149.173.298.298.496.124.198.05.372-.025.521zM12 22.75c-.45 0-9.15-4.725-9.15-10.5 0-5.775 4.425-10.5 9.9-10.5 2.55 0 4.95 1.575 6.675 4.125-1.2 1.35-1.95 3.225-1.95 5.175 0 .225.075.45.225.675 2.025 2.775 5.625 4.425 9.075 4.425.225 0 .45-.075.6-.15-.3-1.05-.45-2.1-.45-3.15 0-5.4 4.35-9.75 9.75-9.75 5.1 0 9.225 4.125 9.225 9.225 0 5.4-4.35 9.75-9.75 9.75-2.325 0-4.5-.825-6.225-2.25l1.125 1.5c1.65 1.35 3.525 2.25 5.925 2.25.225 0 .375-.075.525-.15.225-.15.375-.375.375-.675 0-.675-.075-1.5-.225-2.175-.15-.675-.375-1.35-.675-2.025-.225-.525-.675-1.05-1.275-1.575l-.225-.225c-.15-.15-.3-.3-.45-.375-.3-.15-.675-.3-1.05-.225-.525.075-1.05.225-1.425.525-.375.3-.675.675-.75 1.125-.075.525 0 1.05.075 1.5.075.225.15.375.225.525.075.15.15.3.225.45.075.15.15.3.15.525 0 .225-.075.45-.15.675-.15.3-.375.675-.675 1.05z"/>
+                        </svg>
+                        <span>Falar com Especialista Agora</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Create Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particle.style.opacity = Math.random() * 0.5 + 0.1;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
